@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRoot — Преміум Чит-Софт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #08060f;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Фонове світіння */
+        .glow-bg {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.15) 0%, rgba(8, 6, 15, 0) 70%);
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+        }
+
+        .logo-box {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px auto;
+            border-radius: 24px;
+            background: #13101f;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.25);
+            font-size: 20px;
+            color: #c084fc;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 42px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #f3e8ff;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(18, 14, 30, 0.8);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 30px;
+            font-size: 14px;
+            color: #d8b4fe;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        /* Тарифи */
+        .tariffs-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tariff-card {
+            background: rgba(15, 12, 26, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            width: 320px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .tariff-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.2);
+        }
+
+        .tariff-card.popular {
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #9333ea, #c084fc);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .tariff-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #f3e8ff;
+        }
+
+        .tariff-period {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .tariff-price {
+            font-size: 38px;
+            font-weight: bold;
+            color: #e9d5ff;
+            margin-bottom: 25px;
+        }
+
+        .tariff-price span {
+            font-size: 16px;
+            color: #a855f7;
+        }
+
+        .tariff-features {
+            text-align: left;
+            margin-bottom: 30px;
+            list-style: none;
+        }
+
+        .tariff-features li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #d1d5db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tariff-features li::before {
+            content: "✓";
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #6b7280;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #a855f7;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <header>
+        <div class="logo-box">MRoot</div>
+        <h1>MRoot</h1>
+        <div class="subtitle">Преміум чит-софт</div>
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Система онлайн &nbsp;|&nbsp; v2.4.0 &nbsp;|&nbsp; Анти-детект
+        </div>
+    </header>
+
+    <section class="tariffs-container">
+        <!-- Базовий -->
+        <div class="tariff-card">
+            <div class="tariff-title">Базовий</div>
+            <div class="tariff-period">1 Місяць</div>
+            <div class="tariff-price">60 <span>грн</span></div>
+            <ul class="tariff-features">
+                <li>Повний доступ до функцій</li>
+                <li>Автооновлення</li>
+                <li>Підтримка 24/7</li>
+            </ul>
+            <a href="https://t.me/Mrootik_bot" target="_blank" class="btn">КУПИТИ В БОТІ</a>
+        </div>
+
+        <!-- Стандарт -->
+        <div class="tariff-card popular">
+            <div class="popular-badge">Популярний</div>
+            <div class="tariff-title">Стандарт</div>
+            <div class="tariff-period">1 Рік</div>
+            <div class="tariff-price">180 <span>грн</span></div>
+            <ul class="tariff-features">
+                <li>Повний доступ до функцій</li>
+                <li>Автооновлення</li>
+                <li>Пріоритетна підтримка 24/7</li>
+            </ul>
+            <a href="https://t.me/Mrootik_bot" target="_blank" class="btn">КУПИТИ В БОТІ</a>
+        </div>
+
+        <!-- Еліта -->
+        <div class="tariff-card">
+            <div class="tariff-title">Еліта</div>
+            <div class="tariff-period">Назавжди</div>
+            <div class="tariff-price">360 <span>грн</span></div>
+            <ul class="tariff-features">
+                <li>Повний доступ до функцій</li>
+                <li>Автооновлення назавжди</li>
+                <li>VIP підтримка 24/7</li>
+            </ul>
+            <a href="https://t.me/Mrootik_bot" target="_blank" class="btn">КУПИТИ В БОТІ</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 MRoot Software. Всі права захищені.</p>
+        <div style="margin-top: 15px;">
+            <a href="https://t.me/Managerm1vlir" target="_blank">Підтримка</a>
+            <a href="https://t.me/m1vlirbaza" target="_blank">Telegram канал</a>
+            <a href="https://t.me/Mrootik_bot" target="_blank">Бот для покупки</a>
+        </div>
+    </footer>
+
+</body>
+</html>
